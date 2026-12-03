@@ -1,0 +1,9 @@
+networks:
+  google-special:
+    # https://developers.google.com/search/docs/crawling-indexing/google-special-case-crawlers
+    - url: https://developers.google.com/static/crawling/ipranges/special-crawlers.json
+      jq-path: '(.prefixes[] | select(has("ipv4Prefix")) | .ipv4Prefix), (.prefixes[] | select(has("ipv6Prefix")) | .ipv6Prefix)'
+
+conditions:
+  is-bot-google-special:
+      - &is-bot-google-special 'userAgent.contains("Google")'

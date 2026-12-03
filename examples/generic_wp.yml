@@ -63,6 +63,7 @@ rules:
   - name: desired-crawlers
     conditions:
       - *is-bot-googlebot
+      - *is-bot-google-special      
       - *is-bot-bingbot
       - *is-bot-duckduckbot
       - *is-bot-kagibot

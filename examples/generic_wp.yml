@@ -7,6 +7,13 @@
 networks:
   # Networks will get included from snippets
 
+  # Trusted IPs / CIDRs that bypass all checks (office, admin, monitoring, etc.)
+  whitelist:
+    - prefixes:
+        - "123.123.123.123"
+        # - "203.0.113.0/24"
+        # - "2001:db8::/32"
+
 
 challenges:
   # Challenges will get included from snippets
@@ -38,6 +45,11 @@ conditions:
 
 # Rules are checked sequentially in order, from top to bottom
 rules:
+  - name: whitelist-ips
+    conditions:
+      - 'remoteAddress.network("whitelist")'
+    action: pass
+
   - name: allow-well-known-resources
     conditions:
       - '($is-well-known-asset)'
@@ -57,6 +69,7 @@ rules:
       - *is-bot-qwantbot
       - *is-bot-yandexbot
       - *is-bot-jetpack
+      - *is-bot-managewp
     action: pass
 
   - name: wp-ajax

@@ -89,8 +89,13 @@ rules:
     conditions:
       - 'path == "/"  && size(query) == 0 '
     action: pass
+
+   - name: passthrough
+    conditions:
+      - 'path.matches("login-api") || path.matches("wp-cron") '
+    action: pass
  
-  - name: wp-login
+   - name: wp-login
     conditions:
       - 'path == "/wp-login.php"'
     action: challenge

@@ -71,6 +71,7 @@ rules:
       - *is-bot-yandexbot
       - *is-bot-jetpack
       - *is-bot-managewp
+      - *is-bot-openai
     action: pass
 
   - name: wp-ajax

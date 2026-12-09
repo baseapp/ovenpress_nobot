@@ -1,0 +1,26 @@
+networks:
+  openai-gptbot:
+    # https://platform.openai.com/docs/bots
+    - url: https://openai.com/gptbot.json
+      jq-path: '(.prefixes[] | select(has("ipv4Prefix")) | .ipv4Prefix), (.prefixes[] | select(has("ipv6Prefix")) | .ipv6Prefix)'
+
+  openai-searchbot:
+    - url: https://openai.com/searchbot.json
+      jq-path: '(.prefixes[] | select(has("ipv4Prefix")) | .ipv4Prefix), (.prefixes[] | select(has("ipv6Prefix")) | .ipv6Prefix)'
+
+  openai-chatgpt-user:
+    - url: https://openai.com/chatgpt-user.json
+      jq-path: '(.prefixes[] | select(has("ipv4Prefix")) | .ipv4Prefix), (.prefixes[] | select(has("ipv6Prefix")) | .ipv6Prefix)'
+
+conditions:
+  is-bot-openai-gptbot:
+    - &is-bot-openai-gptbot 'userAgent.contains("GPTBot") && remoteAddress.network("openai-gptbot")'
+
+  is-bot-openai-searchbot:
+    - &is-bot-openai-searchbot 'userAgent.contains("OAI-SearchBot") && remoteAddress.network("openai-searchbot")'
+
+  is-bot-openai-chatgpt-user:
+    - &is-bot-openai-chatgpt-user 'userAgent.contains("ChatGPT-User") && remoteAddress.network("openai-chatgpt-user")'
+
+  is-bot-openai:
+    - &is-bot-openai '(userAgent.contains("GPTBot") && remoteAddress.network("openai-gptbot")) || (userAgent.contains("OAI-SearchBot") && remoteAddress.network("openai-searchbot")) || (userAgent.contains("ChatGPT-User") && remoteAddress.network("openai-chatgpt-user"))'

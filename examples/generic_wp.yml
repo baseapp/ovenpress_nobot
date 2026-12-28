@@ -10,6 +10,7 @@ networks:
   # Trusted IPs / CIDRs that bypass all checks (office, admin, monitoring, etc.)
   whitelist:
     - prefixes:
+        # put server ip here 
         - "123.123.123.123"
         # - "203.0.113.0/24"
         # - "2001:db8::/32"
